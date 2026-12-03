@@ -1,11 +1,11 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.4
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
     name: "ExpoFpIndoorAtlas",
-    platforms: [.iOS(.v16)],
+    platforms: [.iOS(.v17)],
     products: [
         .library(
             name: "ExpoFpIndoorAtlas",
@@ -13,7 +13,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/expofp/expofp-sdk-ios", from: "5.7.0"),
+        .package(url: "https://github.com/expofp/expofp-sdk-ios", from: "6.0.0"),
         .package(url: "https://github.com/IndoorAtlas/ios-spm", exact: "3.8.1"),
     ],
     targets: [
@@ -26,5 +26,5 @@ let package = Package(
             path: "ExpoFpIndoorAtlas"
         ),
     ],
-    swiftLanguageVersions: [.v5]
+    swiftLanguageModes: [.v6]
 )

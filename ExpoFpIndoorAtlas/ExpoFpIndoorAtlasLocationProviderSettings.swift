@@ -25,11 +25,11 @@ public struct ExpoFpIndoorAtlasLocationProviderSettings {
     ///   - isBackgroundUpdatesAllowed: Enables location tracking while the app is in the background.
     public init(apiKey: String, secret: String, isBackgroundUpdatesAllowed: Bool) throws {
         let apiKey = apiKey.replacingOccurrences(of: " ", with: "")
-        if apiKey.isEmpty { throw ExpoFpError.locationProviderError(message: "ApiKey must not be empty.") }
+        if apiKey.isEmpty { throw ExpoFpOperationalError.locationProviderError(message: "ApiKey must not be empty.") }
         self.apiKey = apiKey
 
         let secret = secret.replacingOccurrences(of: " ", with: "")
-        if secret.isEmpty { throw ExpoFpError.locationProviderError(message: "Secret must not be empty.") }
+        if secret.isEmpty { throw ExpoFpOperationalError.locationProviderError(message: "Secret must not be empty.") }
         self.secret = secret
 
         try Self.checkLocationPermissions(isBackgroundUpdatesAllowed)
@@ -38,23 +38,25 @@ public struct ExpoFpIndoorAtlasLocationProviderSettings {
 
     // MARK: - Check Permission Methods
 
-    private static func checkLocationPermissions(_ isBackgroundUpdatesAllowed: Bool) throws(ExpoFpError) {
+    private static func checkLocationPermissions(_ isBackgroundUpdatesAllowed: Bool) throws(ExpoFpOperationalError) {
         guard checkDescription(for: .motionUsage) else {
-            throw ExpoFpError.locationProviderError(message: Self.message(for: .motionUsage))
+            throw ExpoFpOperationalError.locationProviderError(message: Self.message(for: .motionUsage))
         }
 
         guard checkDescription(for: .locationWhenInUse) else {
-            throw ExpoFpError.locationProviderError(message: Self.message(for: .locationWhenInUse))
+            throw ExpoFpOperationalError.locationProviderError(message: Self.message(for: .locationWhenInUse))
         }
 
         guard isBackgroundUpdatesAllowed else { return }
 
         guard checkDescription(for: .locationAlwaysAndWhenInUse) else {
-            throw ExpoFpError.locationProviderError(message: Self.message(for: .locationAlwaysAndWhenInUse))
+            throw ExpoFpOperationalError.locationProviderError(message: Self.message(for: .locationAlwaysAndWhenInUse))
         }
 
         guard checkBackgroundMode(.location) else {
-            throw ExpoFpError.locationProviderError(message: "App's Info.plist file is missing the `location` entry in the `UIBackgroundModes` array.")
+            throw ExpoFpOperationalError.locationProviderError(
+                message: "App's Info.plist file is missing the `location` entry in the `UIBackgroundModes` array."
+            )
         }
     }
 

@@ -11,6 +11,6 @@ import ExpoFP
 extension ExpoFpPosition {
 
     func updateHeading(newHeading: Double?) -> ExpoFpPosition {
-        ExpoFpPosition(x: x, y: y, z: z, angle: newHeading, lat: lat, lng: lng)
+        ExpoFpPosition(x: x, y: y, z: z, angle: newHeading, lat: lat, lng: lng, accuracy: accuracy)
     }
 }

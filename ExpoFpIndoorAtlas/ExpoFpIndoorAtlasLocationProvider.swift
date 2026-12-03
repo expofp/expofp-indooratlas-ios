@@ -10,7 +10,7 @@ import ExpoFP
 import Foundation
 import IndoorAtlas
 
-public final class ExpoFpIndoorAtlasLocationProvider: NSObject, IALocationManagerDelegate, IExpoFpLocationProvider {
+public final class ExpoFpIndoorAtlasLocationProvider: NSObject, @MainActor IALocationManagerDelegate, IExpoFpLocationProvider {
 
     // MARK: - Properties
 
@@ -26,7 +26,6 @@ public final class ExpoFpIndoorAtlasLocationProvider: NSObject, IALocationManage
     private var position = ExpoFpPosition() {
         didSet {
             guard isLocationUpdating else { return }
-            print(position)
             expoFpLocationProviderDelegate?.positionDidChange(position)
         }
     }
@@ -79,7 +78,7 @@ public final class ExpoFpIndoorAtlasLocationProvider: NSObject, IALocationManage
         }
 
         message.map {
-            expoFpLocationProviderDelegate?.errorOccurred(.locationProviderError(message: $0), from: .indoorAtlas)
+            expoFpLocationProviderDelegate?.errorOccurred(nil, message: $0, from: .indoorAtlas)
         }
     }
 
@@ -109,7 +108,8 @@ public final class ExpoFpIndoorAtlasLocationProvider: NSObject, IALocationManage
         let angle = location.location?.course ?? position.angle
         let lat = location.location?.coordinate.latitude
         let lng = location.location?.coordinate.longitude
+        let accuracy = location.location?.horizontalAccuracy
 
-        position = ExpoFpPosition(z: floor, angle: angle, lat: lat, lng: lng)
+        position = ExpoFpPosition(z: floor, angle: angle, lat: lat, lng: lng, accuracy: accuracy)
     }
 }
