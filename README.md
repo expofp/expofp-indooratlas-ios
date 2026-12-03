@@ -55,7 +55,7 @@ Also you can take [IndoorAtlas SDK](https://github.com/IndoorAtlas/ios-spm) and 
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/expofp/expofp-indooratlas-ios", from: "5.2.0"),
+    .package(url: "https://github.com/expofp/expofp-indooratlas-ios", from: "6.0.0"),
 ]
 ```
 
