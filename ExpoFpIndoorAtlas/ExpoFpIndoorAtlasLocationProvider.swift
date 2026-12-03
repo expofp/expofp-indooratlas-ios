@@ -26,7 +26,6 @@ public final class ExpoFpIndoorAtlasLocationProvider: NSObject, @MainActor IALoc
     private var position = ExpoFpPosition() {
         didSet {
             guard isLocationUpdating else { return }
-            print(position)
             expoFpLocationProviderDelegate?.positionDidChange(position)
         }
     }
@@ -79,7 +78,7 @@ public final class ExpoFpIndoorAtlasLocationProvider: NSObject, @MainActor IALoc
         }
 
         message.map {
-            expoFpLocationProviderDelegate?.errorOccurred(.locationProviderError(message: $0), from: .indoorAtlas)
+            expoFpLocationProviderDelegate?.errorOccurred(nil, message: $0, from: .indoorAtlas)
         }
     }
 
@@ -109,7 +108,8 @@ public final class ExpoFpIndoorAtlasLocationProvider: NSObject, @MainActor IALoc
         let angle = location.location?.course ?? position.angle
         let lat = location.location?.coordinate.latitude
         let lng = location.location?.coordinate.longitude
+        let accuracy = location.location?.horizontalAccuracy
 
-        position = ExpoFpPosition(z: floor, angle: angle, lat: lat, lng: lng)
+        position = ExpoFpPosition(z: floor, angle: angle, lat: lat, lng: lng, accuracy: accuracy)
     }
 }
